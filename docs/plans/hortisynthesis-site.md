@@ -59,6 +59,27 @@ CLAUDE.md             working notes for this repo
 - [x] DNS at Namecheap (registrar-servers.com): `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
 - [x] EmailJS live (service_mzpzoun / template_bkc5nzs); test enquiry sent 2026-12-21, API returned 200
 - [ ] Lighthouse run against the live URL
+- [ ] Jon: link the auto-reply in EmailJS (template in `docs/emailjs-autoreply-template.html`; steps in its header comment)
+
+## Later: fix emails landing in spam (parked 2026-12-21, Jon's request)
+**Problem:** the first test email went to Spam. EmailJS sends from a free `@gmail.com` through a third party, to strangers,
+so filters distrust it. The auto-reply to visitors is the main concern, because nobody can mark it "Not spam" for us.
+**Quick fix already suggested:** in Gmail, mark the email "Not spam" and add a filter `subject:"New website enquiry"` → Never send to Spam.
+That only fixes enquiries arriving in Jon's own inbox.
+**Current domain mail setup (checked 2026-12-21):** MX = Namecheap free forwarding (`eforward1–5.registrar-servers.com`),
+SPF = `v=spf1 include:spf.efwd.registrar-servers.com ~all`, no DMARC. Forwarding can receive but not send.
+
+Steps when resumed:
+- [ ] Jon picks a provider: Namecheap Private Email (≈£1/mo, simplest because the domain is already there) or Zoho Mail (free plan)
+- [ ] Create mailbox, e.g. `hello@hortisynthesis.co.uk`. Replacing the forwarding MX records means the provider's MX takes over.
+  _Verify:_ `dig +short MX hortisynthesis.co.uk` shows the provider's servers; a test email to the new address arrives.
+- [ ] DNS at Namecheap: SPF (the provider's include, replacing the efwd one), DKIM (TXT from the provider), DMARC (start with `v=DMARC1; p=none; rua=mailto:<mailbox>`)
+  _Verify:_ `dig TXT` for each; send to a Gmail account and check "Show original" says SPF/DKIM/DMARC PASS.
+- [ ] EmailJS: Add Service → SMTP with the new mailbox; switch both templates to it. Auto-reply Reply-To = new address.
+  _Verify:_ form test sends both emails; the auto-reply lands in a fresh Gmail inbox, not Spam.
+- [ ] Site: replace `hortisynthesis@gmail.com` with the new address (index.html ×4, `CONTACT_EMAIL` in main.js, both templates) and update `serviceId` if it changed.
+  _Verify:_ `grep -rn "gmail.com" index.html assets docs` shows only intended mentions; the interaction checks pass; deploy green.
+- [ ] Optional: in EmailJS Account → Security, restrict the keys to `www.hortisynthesis.co.uk`.
 
 ## Deviations / notes
 - Steps 1–6 and 8 were built in one pass rather than one commit each, because the page is a single file. Commits are split by concern instead (tooling/docs, images, page, deploy).
