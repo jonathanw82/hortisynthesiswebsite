@@ -4,7 +4,7 @@ Hortisynthesis company site (www.hortisynthesis.co.uk). Hortisynthesis is the pa
 It's static HTML/CSS/JS with no build step and no framework, deliberately set up the same way as the Lichen site.
 
 ## Run / preview
-- `python3 -m http.server 8080` from the repo root, then open http://localhost:8080. Paths are root-absolute (`/assets/...`), so opening the file directly won't work.
+- `python3 -m http.server 8080` from the repo root, then open http://localhost:8080. Paths are relative (`assets/...`) so the page works both on the custom domain and at `jonathanw82.github.io/hortisynthesiswebsite/`.
 - Check it at phone width (360–390px) and on desktop. There must be no horizontal scroll, and the nav must fit at 360px.
 
 ## Deploy
