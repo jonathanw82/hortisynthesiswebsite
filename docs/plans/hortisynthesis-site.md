@@ -1,0 +1,68 @@
+# Hortisynthesis company website — plan
+
+Status: **built locally, not yet deployed** (approved 2026-12-21)
+
+## Goal
+A parent-company site for Hortisynthesis, the maker of Lichen. It's static with plenty of motion, like lichengrow.com,
+and has its own identity that shares DNA with Lichen.
+
+## Decisions (from the 2026-12-21 Q&A)
+- **Stack:** static HTML/CSS/JS with no build step and no framework, the same setup as `~/lichen`.
+- **Dynamic** means motion and interactivity, not a backend: an animated canvas background, scroll-reveal, a sticky nav that
+  changes on scroll, an interactive Lichen showcase, animated counters, and an EmailJS contact form.
+- **Look:** its own identity with shared DNA. It uses the same fonts (Montserrat for headings, Inter for body text).
+  The palette is a deeper forest/teal with a warm amber accent, close enough to Lichen's `#0b3d3f` / `#f2994a` to read as the same family.
+- **Sections:** Home/mission, Products (Lichen), About/team/story, Contact.
+- **Hosting:** GitHub Pages on its own domain. The domain is still to be confirmed.
+
+## Structure (it mirrors `~/lichen` so both sites work the same way)
+```
+index.html            single long page: hero → mission → what we do → Lichen showcase → story/values → team → contact
+about.html            (optional, step 6) longer company story and team, if the home page gets too long
+assets/style.css      tokens on :root, components, responsive (360px → desktop)
+assets/main.js        nav, scroll-reveal (IntersectionObserver), counters, contact form
+assets/canvas.js      generative background: slowly growing branching "lichen" filaments (a new take on Lichen's particles.js)
+assets/images/        logo, Lichen screenshots/photos copied from ~/lichen/lichen-website/assets/images
+CNAME, robots.txt, sitemap.xml, .github/workflows/pages.yml
+CLAUDE.md             working notes for this repo
+```
+
+## Steps
+- [x] **1. Scaffold.** Run `git init`, add the folder layout and a skeleton `index.html` with nav and footer, plus `CLAUDE.md` and `docs/decisions.md`.
+  _Verify:_ `python3 -m http.server 8080` serves the page with no console errors.
+- [x] **2. Design tokens and base styles.** Palette, type scale, buttons, section and card components, and dark-first theming.
+  _Verify:_ the page looks right at 360px, 390px and 1440px, with no horizontal scroll.
+- [x] **3. Hero and animated background.** A canvas of organic growth that respects `prefers-reduced-motion` and pauses when the tab is hidden.
+  _Verify:_ it runs smoothly in the browser, and the reduced-motion setting gives a static frame.
+- [x] **4. Mission and "What we do".** Copy aimed at commercial glasshouse and polytunnel growers, the same positioning as Lichen, with scroll-reveal and stat counters.
+  _Verify:_ sections fade in once, and the counters animate only when visible.
+- [x] **5. Lichen showcase.** Feature tabs or a carousel using real Lichen screenshots and images from `~/lichen`, with a CTA to lichengrow.com.
+  _Verify:_ tabs work by keyboard and on touch, and images are under 250 KB each.
+- [x] **6. Story, values and team.** Copy, values cards and team cards. **This needs your content** (see below). Until then it uses clearly marked placeholders.
+  _Verify:_ no placeholder text remains before launch (`grep -n TODO`).
+- [~] **7. Contact.** (mailto fallback works; EmailJS waits on keys) An EmailJS form pinned to `@emailjs/browser@4.4.1` with SRI, as on the Lichen site, plus validation and success/error states.
+  _Verify:_ a test message arrives.
+- [x] **8. SEO and deploy.** Meta and OG tags, favicon, sitemap, robots, the Pages workflow and CNAME.
+  _Verify:_ Lighthouse scores ≥ 90 for performance and accessibility. Then push to GitHub (only when you say so). **Push and DNS still to do.**
+
+## Answers (2026-12-21)
+- Domain: hortisynthesis.co.uk (served as www.hortisynthesis.co.uk via CNAME)
+- Email: hortisyntheseis@gmail.com, **as typed. Confirm the spelling** (it differs from the company name)
+- Founder: Jon Wheway, Founder & Director. Photo: ~/Downloads/jon-wheway_9kQfVW6.jpg
+- Logo: ~/Downloads/Firefly.png
+- Story: started from a love of growing and combining technology with horticulture; many years in agritech/aeroponics; freelance for the last couple of years while developing products for commercial growers
+
+## Remaining
+- [ ] Confirm the contact email spelling
+- [ ] Create a GitHub repo and push (needs the go-ahead); enable Pages with source "GitHub Actions"
+- [ ] DNS at the .co.uk registrar: `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
+- [ ] EmailJS: create a template for the Hortisynthesis inbox and fill in the keys in `assets/js/main.js`
+- [ ] Lighthouse run against the live URL
+
+## Deviations / notes
+- Steps 1–6 and 8 were built in one pass rather than one commit each, because the page is a single file. Commits are split by concern instead (tooling/docs, images, page, deploy).
+- `about.html` was not needed. Story and founder fit on the single page.
+- Assets live in `assets/{css,js,images}` rather than `lichen-website/`-style folders.
+- Image tooling uses a project `.venv` with Pillow (it isn't installed system-wide).
+- Verification: Playwright (from ~/Aura/frontend/node_modules) screenshots at 1440px, 375px and 360px; no horizontal overflow and no console errors.
+  Interaction checks passed for the menu, anchors, tab keyboard navigation, form validation and mailto, canvas pausing off-screen, and the reduced-motion still frame.
