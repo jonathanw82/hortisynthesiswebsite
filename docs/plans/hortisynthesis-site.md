@@ -58,6 +58,7 @@ CLAUDE.md             working notes for this repo
 - [x] After DNS: set the custom domain in repo Settings → Pages to `www.hortisynthesis.co.uk` and tick "Enforce HTTPS" (Actions deploys ignore the CNAME file)
 - [x] DNS at Namecheap (registrar-servers.com): `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
 - [x] EmailJS live (service_mzpzoun / template_bkc5nzs); test enquiry sent 2026-12-21, API returned 200
+- [x] Google Search Console: Domain property, TXT `google-site-verification` on `@` (keep it); sitemap submitted 2026-12-21
 - [ ] Lighthouse run against the live URL
 - [ ] Jon: link the auto-reply in EmailJS (template in `docs/emailjs-autoreply-template.html`; steps in its header comment)
 
