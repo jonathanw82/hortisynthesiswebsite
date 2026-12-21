@@ -40,7 +40,7 @@ CLAUDE.md             working notes for this repo
   _Verify:_ tabs work by keyboard and on touch, and images are under 250 KB each.
 - [x] **6. Story, values and team.** Copy, values cards and team cards. **This needs your content** (see below). Until then it uses clearly marked placeholders.
   _Verify:_ no placeholder text remains before launch (`grep -n TODO`).
-- [~] **7. Contact.** (mailto fallback works; EmailJS waits on keys) An EmailJS form pinned to `@emailjs/browser@4.4.1` with SRI, as on the Lichen site, plus validation and success/error states.
+- [x] **7. Contact.** EmailJS live; mailto used only if keys are removed An EmailJS form pinned to `@emailjs/browser@4.4.1` with SRI, as on the Lichen site, plus validation and success/error states.
   _Verify:_ a test message arrives.
 - [x] **8. SEO and deploy.** Meta and OG tags, favicon, sitemap, robots, the Pages workflow and CNAME. Asset paths are relative so the github.io URL works too.
   _Verify:_ Lighthouse scores ≥ 90 for performance and accessibility. Then push to GitHub (only when you say so). **Push and DNS still to do.**
@@ -57,7 +57,7 @@ CLAUDE.md             working notes for this repo
 - [x] Pushed to github.com/jonathanw82/hortisynthesiswebsite; Pages enabled (source: GitHub Actions); deploy green 2026-12-21
 - [x] After DNS: set the custom domain in repo Settings → Pages to `www.hortisynthesis.co.uk` and tick "Enforce HTTPS" (Actions deploys ignore the CNAME file)
 - [x] DNS at Namecheap (registrar-servers.com): `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
-- [ ] EmailJS: create a template for the Hortisynthesis inbox and fill in the keys in `assets/js/main.js`
+- [x] EmailJS live (service_mzpzoun / template_bkc5nzs); test enquiry sent 2026-12-21, API returned 200
 - [ ] Lighthouse run against the live URL
 
 ## Deviations / notes
