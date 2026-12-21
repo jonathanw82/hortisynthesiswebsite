@@ -1,6 +1,6 @@
 # Hortisynthesis company website — plan
 
-Status: **built locally, not yet deployed** (approved 2026-12-21)
+Status: **live at https://jonathanw82.github.io/hortisynthesiswebsite/**. Custom domain waits on DNS.
 
 ## Goal
 A parent-company site for Hortisynthesis, the maker of Lichen. It's static with plenty of motion, like lichengrow.com,
@@ -42,7 +42,7 @@ CLAUDE.md             working notes for this repo
   _Verify:_ no placeholder text remains before launch (`grep -n TODO`).
 - [~] **7. Contact.** (mailto fallback works; EmailJS waits on keys) An EmailJS form pinned to `@emailjs/browser@4.4.1` with SRI, as on the Lichen site, plus validation and success/error states.
   _Verify:_ a test message arrives.
-- [x] **8. SEO and deploy.** Meta and OG tags, favicon, sitemap, robots, the Pages workflow and CNAME.
+- [x] **8. SEO and deploy.** Meta and OG tags, favicon, sitemap, robots, the Pages workflow and CNAME. Asset paths are relative so the github.io URL works too.
   _Verify:_ Lighthouse scores ≥ 90 for performance and accessibility. Then push to GitHub (only when you say so). **Push and DNS still to do.**
 
 ## Answers (2026-12-21)
@@ -54,7 +54,8 @@ CLAUDE.md             working notes for this repo
 
 ## Remaining
 - [ ] Confirm the contact email spelling
-- [ ] Create a GitHub repo and push (needs the go-ahead); enable Pages with source "GitHub Actions"
+- [x] Pushed to github.com/jonathanw82/hortisynthesiswebsite; Pages enabled (source: GitHub Actions); deploy green 2026-12-21
+- [ ] After DNS: set the custom domain in repo Settings → Pages to `www.hortisynthesis.co.uk` and tick "Enforce HTTPS" (Actions deploys ignore the CNAME file)
 - [ ] DNS at the .co.uk registrar: `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
 - [ ] EmailJS: create a template for the Hortisynthesis inbox and fill in the keys in `assets/js/main.js`
 - [ ] Lighthouse run against the live URL
