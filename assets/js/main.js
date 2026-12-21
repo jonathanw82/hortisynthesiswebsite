@@ -252,6 +252,9 @@
       message: form.message.value.trim(),
     };
 
+    // The EmailJS template (docs/emailjs-template.html) always shows Company, so never send it blank.
+    const emailData = { ...data, company: data.company || 'Not given' };
+
     if (!useEmailJS) {
       const body = `${data.message}\n\n— ${data.from_name}${data.company ? `, ${data.company}` : ''}\n${data.from_email}`;
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Website enquiry from ${data.from_name}`)}&body=${encodeURIComponent(body)}`;
@@ -264,7 +267,7 @@
     setStatus('Sending…');
     try {
       const emailjs = await loadEmailJS();
-      await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, data);
+      await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, emailData);
       form.reset();
       setStatus("Thanks, your message is on its way. We'll be in touch soon.", 'ok');
     } catch {

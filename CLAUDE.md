@@ -27,7 +27,7 @@ It's static HTML/CSS/JS with no build step and no framework, deliberately set up
 
 ## Contact form
 - With the `EMAILJS` keys in `assets/js/main.js` left empty, submitting opens the visitor's email app (mailto) addressed to `CONTACT_EMAIL`.
-- To send directly from the page, create an EmailJS service and template (use `~/lichen/lichen-website/emailjs-template.html` as a base, add `{{company}}`)
+- To send directly from the page, create an EmailJS service and template (the ready-made template and setup steps are in `docs/emailjs-template.html`)
   with the To address set to the Hortisynthesis inbox. Then fill in `publicKey`, `serviceId` and `templateId`. EmailJS loads lazily, pinned to 4.4.1 with SRI.
 
 ## Copy rules
