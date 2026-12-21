@@ -203,7 +203,7 @@
   // Fill these in from the EmailJS dashboard to send directly from the page (see CLAUDE.md).
   // While they're empty, submitting opens the visitor's email app with the message pre-filled.
   const EMAILJS = { publicKey: '', serviceId: '', templateId: '' };
-  const CONTACT_EMAIL = 'hortisyntheseis@gmail.com';
+  const CONTACT_EMAIL = 'hortisynthesis@gmail.com';
   const EMAILJS_SRC = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
   const EMAILJS_SRI = 'sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS';
 

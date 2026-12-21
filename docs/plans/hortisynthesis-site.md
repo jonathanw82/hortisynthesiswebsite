@@ -47,13 +47,13 @@ CLAUDE.md             working notes for this repo
 
 ## Answers (2026-12-21)
 - Domain: hortisynthesis.co.uk (served as www.hortisynthesis.co.uk via CNAME)
-- Email: hortisyntheseis@gmail.com, **as typed. Confirm the spelling** (it differs from the company name)
+- Email: hortisynthesis@gmail.com (spelling confirmed 2026-12-21)
 - Founder: Jon Wheway, Founder & Director. Photo: ~/Downloads/jon-wheway_9kQfVW6.jpg
 - Logo: ~/Downloads/Firefly.png
 - Story: started from a love of growing and combining technology with horticulture; many years in agritech/aeroponics; freelance for the last couple of years while developing products for commercial growers
 
 ## Remaining
-- [ ] Confirm the contact email spelling
+- [x] Confirm the contact email spelling (corrected to hortisynthesis@gmail.com)
 - [x] Pushed to github.com/jonathanw82/hortisynthesiswebsite; Pages enabled (source: GitHub Actions); deploy green 2026-12-21
 - [x] After DNS: set the custom domain in repo Settings → Pages to `www.hortisynthesis.co.uk` and tick "Enforce HTTPS" (Actions deploys ignore the CNAME file)
 - [x] DNS at Namecheap (registrar-servers.com): `www` CNAME → `<user>.github.io`; apex A records → 185.199.108–111.153
