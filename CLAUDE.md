@@ -27,7 +27,7 @@ It's static HTML/CSS/JS with no build step and no framework, deliberately set up
 
 ## Contact form
 - EmailJS is live (keys in `assets/js/main.js`; the public key is meant to be public). If the keys are emptied, submitting opens the visitor's email app (mailto) addressed to `CONTACT_EMAIL`.
-- To send directly from the page, create an EmailJS service and template (the ready-made template and setup steps are in `docs/emailjs-template.html`)
+- To send directly from the page, create an EmailJS service and template (the enquiry template is `docs/emailjs-template.html`; the visitor auto-reply is `docs/emailjs-autoreply-template.html`, linked through the enquiry template's Auto-Reply tab)
   with the To address set to the Hortisynthesis inbox. Then fill in `publicKey`, `serviceId` and `templateId`. EmailJS loads lazily, pinned to 4.4.1 with SRI.
 
 ## Copy rules
